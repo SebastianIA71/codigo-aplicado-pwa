@@ -1,0 +1,1 @@
+{"name":"Del código a la aplicación","short_name":"Código aplicado","start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#17253c","icons":[{"src":"192.png","sizes":"192x192","type":"image/png"},{"src":"512.png","sizes":"512x512","type":"image/png"},{"src":"mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

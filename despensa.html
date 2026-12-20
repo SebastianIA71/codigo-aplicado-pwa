@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiDespensa · Inventario local</title><style>body{font:16px system-ui;color:#164438;margin:20px auto;padding:0 12px;max-width:560px;background:#effaf1}input,button{padding:9px;border-radius:8px;border:1px solid #aecdbd;font:inherit;max-width:90%}button{background:#164438;color:white;cursor:pointer}form,div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}div{background:white;border-radius:12px;padding:12px}span{flex:1;overflow-wrap:anywhere}small{display:block}h2{font-size:21px}</style>
+<h2>MiDespensa</h2><small>Prototipo local · Fecha opcional · Marca para comprar</small>
+<form><input aria-label="Producto" placeholder="Producto" required maxlength="45" size="13"><input aria-label="Caducidad" type="date"><button>Añadir</button></form>
+<section></section><strong></strong><script>
+const form=document.querySelector('form'), area=document.querySelector('section')
+let items=JSON.parse(localStorage.getItem('md-demo')||'[]')
+function render(){
+ localStorage.setItem('md-demo',JSON.stringify(items))
+ area.replaceChildren()
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())
+ items.forEach((item,i)=>{
+ const row=document.createElement('div'), label=document.createElement('span'),check=document.createElement('input'),del=document.createElement('button')
+ const days=(Date.parse(item.date)-today)/86400000
+ label.textContent=item.name+' · '+(item.date||'Sin fecha')+(days<0?' · Caducado':days<=7?' · Próximo':'')
+ label.style.color=days<0?'#ab1725':days<=7?'#975000':'inherit'
+ check.type='checkbox';check.checked=item.buy;check.setAttribute('aria-label','Comprar '+item.name)
+ check.onchange=()=>{item.buy=check.checked;render()}
+ del.textContent='Quitar';del.onclick=()=>{items.splice(i,1);render()}
+ row.append(check,label,del);area.append(row)
+ })
+ document.querySelector('strong').textContent='Compra: '+(items.filter(x=>x.buy).map(x=>x.name).join(', ')||'vacía')
+}
+form.onsubmit=e=>{e.preventDefault();const name=form[0].value.trim();if(name){items.push({name,date:form[1].value,buy:false});form.reset();render()}}
+render()
+</script></html>
