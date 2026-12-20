@@ -11,7 +11,7 @@ Desde esta carpeta ejecuta `python -m http.server 8080 --bind 127.0.0.1` y abre 
 ## Modificar
 
 - curso.js contiene el texto. Una línea con @ separa lecciones. # introduce un título, > código, | una tabla, ? una instrucción copiable y ! un enlace.
-- guia.js contiene navegación, ilustración, ejercicios y laboratorios. estilo.css define la interfaz.
+- guia-v4.js contiene navegación, ilustración, ejercicios y laboratorios. estilo-v4.css define la interfaz.
 - despensa.html funciona por separado como ejemplo local. No incluye cuentas ni sincronización.
 - app.webmanifest y sw.js definen instalación y caché. Al modificar recursos cambia la versión de caché en sw.js. Cierra todas las ventanas de la versión anterior para activar la nueva.
 - En GitHub Pages se publica la raíz de main. En Vercel importa esta carpeta como proyecto estático sin comando de compilación.
