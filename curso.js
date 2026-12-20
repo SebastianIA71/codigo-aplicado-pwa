@@ -1,8 +1,8 @@
 const etapas=['El entorno','De local a Internet','Dentro de la aplicación','Del navegador al móvil','Desarrollar con IA','Proyecto y evolución']
 const curso=`
 El nuevo escenario
-Una familia quiere saber qué queda en la nevera antes de ir al supermercado. Ese problema cotidiano nos servirá para construir MiDespensa, desde la primera pantalla hasta su instalación en un teléfono.
-Nuestro objetivo es registrar alimentos, cantidades y caducidades, compartir inventario, generar la compra y recibir avisos. Empezaremos por una sola persona. Compartir datos introduce problemas de identidad, permisos y sincronización que resolveremos después.
+El cambio técnico más importante es que un modelo puede actuar sobre un proyecto mediante herramientas. Le das contexto, un objetivo y permisos. El agente propone cambios y ejecuta pruebas. Tú defines los criterios de aceptación y decides qué se integra.
+Usaremos MiDespensa como caso de estudio. Pasar de un inventario local a uno compartido obliga a resolver identidad, permisos y sincronización. Los avisos de caducidad permiten practicar con reglas de negocio y pruebas de frontera.
 #Qué ha cambiado
 Un editor integrado, el control de versiones, el despliegue automatizado y los agentes de programación permiten a una persona asumir tareas antes repartidas entre varios perfiles. Tu conocimiento de redes, bases de datos y sistemas te ayudará a detectar cuándo una solución aparentemente correcta falla en producción.
 Piensa en dos personas que marcan a la vez el último cartón de leche como consumido. La interfaz puede funcionar perfectamente y el inventario acabar en −1. Definir qué debe ocurrir es una decisión de ingeniería.
